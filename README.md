@@ -106,45 +106,28 @@ Site-wide values live in [`src/lib/site.ts`](./src/lib/site.ts):
 Research directions and the flagship project are defined in
 [`src/lib/research.ts`](./src/lib/research.ts).
 
-## GitHub setup
+## Deployment
 
-The repository is already initialized and connected to:
+The site is hosted on [Vercel](https://vercel.com) as `novelgrasp-website`,
+connected to <https://github.com/novelgrasp/website>. Every push to `main`
+deploys to production. Other branches and pull requests get preview deployments.
 
-    https://github.com/novelgrasp/website.git
-
-To make the initial commit and publish:
-
-```bash
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git push -u origin main
-```
-
-The repository is structured to be pushed to GitHub as-is — all configuration,
-generated assets, and content are included, and nothing outside the repo is
-required to build.
-
-## Deploying to Vercel
-
-1. Push the repository to GitHub.
-2. In [Vercel](https://vercel.com/new), **Import Project** and select the repo.
-3. Vercel auto-detects Next.js — no build settings are needed.
-4. (Optional) add an environment variable:
-   - `NEXT_PUBLIC_SITE_URL=https://novelgrasp.com`
-5. Deploy.
-
-Every push to `main` triggers a production deployment; pull requests get
-preview deployments automatically.
+Set `NEXT_PUBLIC_SITE_URL` in Vercel only if the production URL changes from
+`https://novelgrasp.com`.
 
 ## Custom domain (novelgrasp.com)
 
-1. In the Vercel dashboard, open your project → **Settings → Domains**.
-2. Add `novelgrasp.com`.
-3. At your DNS provider, point the domain to Vercel:
-   - `A` record → `76.76.21.21`
-   - `CNAME` record `www` → `cname.vercel-dns.com`
-4. Vercel issues and renews the SSL certificate automatically.
+Both `novelgrasp.com` and `www.novelgrasp.com` are attached to the Vercel
+project, and `www` redirects to the apex. DNS is hosted at the registrar and
+needs these records:
+
+| Type    | Host  | Value                                  |
+| ------- | ----- | -------------------------------------- |
+| `A`     | `@`   | `216.198.79.1`                         |
+| `CNAME` | `www` | `9723ade34ef7f107.vercel-dns-017.com`  |
+
+Leave the existing `MX` records in place, since they handle email. Vercel issues
+and renews the SSL certificate automatically.
 
 The site uses `metadataBase` and a generated sitemap so canonical URLs,
 Open Graph tags, and `robots.txt` all follow `NEXT_PUBLIC_SITE_URL`
