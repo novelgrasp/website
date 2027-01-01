@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Novelgrasp design tokens
+
+   White page, black ink, one working colour. Sans for headings and interface,
+   serif for reading. Blue marks links and the live quantities in figures.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+  --color-page: #ffffff;
+  --color-plate: #eef1f1;
+  --color-ink: #101413;
+  --color-slate: #4b5452;
+  --color-rule: #c8cfcd;
+  --color-blue: #1c44b8;
+
+  --text-title: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.022em;
+
+  --text-heading: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.012em;
+
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.5;
+}
+
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-stix), "Times New Roman", serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-blue);
+    color: var(--color-page);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-blue);
+  }
+}
+
+@layer components {
+  /* Links inside or beside text: always underlined, so colour is never the
+     only cue. */
+  .link {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    color: var(--color-ink);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Reading text, both hand-written pages and rendered Markdown. */
+  .prose {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    max-width: 40rem;
+  }
+
+  .prose > * + * {
+    margin-top: 1em;
+  }
+
+  .prose :is(h2, h3) {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  .prose h2 {
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--text-heading--letter-spacing);
+    margin-top: 2em;
+  }
+
+  .prose h3 {
+    font-size: 1.125rem;
+    margin-top: 1.75em;
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  .prose a {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose a:hover {
+    color: var(--color-ink);
+  }
+
+  .prose :is(ul, ol) {
+    padding-left: 1.25em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.3em;
+  }
+
+  .prose li::marker {
+    color: var(--color-slate);
+  }
+
+  .prose blockquote {
+    padding-left: 1.25em;
+    border-left: 1px solid var(--color-ink);
+    color: var(--color-slate);
+  }
+
+  .prose code {
+    font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size: 0.85em;
+  }
+
+  .prose pre {
+    background-color: var(--color-plate);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+  }
+
+  .prose img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+    margin: 2em 0;
+  }
+}

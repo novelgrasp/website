@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+build
+pnpm-lock.yaml
+next-env.d.ts
+public/icon.png
+public/apple-icon.png
+public/opengraph-image.png
+public/twitter-image.png
